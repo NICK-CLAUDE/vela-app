@@ -7,17 +7,17 @@
   "theme_color": "#0F0F0F",
   "icons": [
     {
-      "src": "./vela-linea-192.png",
+      "src": "./vela-linea-192.png?2",
       "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "./vela-linea-512.png",
+      "src": "./vela-linea-512.png?2",
       "sizes": "512x512",
       "type": "image/png"
     },
     {
-      "src": "./vela-linea-lleno.png",
+      "src": "./vela-linea-lleno.png?2",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
