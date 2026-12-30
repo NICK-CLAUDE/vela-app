@@ -8,11 +8,13 @@ self.addEventListener('fetch', (e) => {
   e.respondWith(caches.open(CACHE).then(async (c) => {
     const guardada = await c.match(r, { ignoreSearch: true });
     if (guardada && u.pathname.includes('/assets/')) return guardada; // el nombre cambia con cada versión
-    const red = fetch(r).then((res) => {
+    // La página se pide siempre fresca: si no, el navegador puede devolver la de hace unos minutos.
+    const pagina = r.mode === 'navigate' || r.cache === 'no-store';
+    const red = fetch(r, pagina ? { cache: 'no-store' } : undefined).then((res) => {
       if (!res.ok) return guardada || res;
       return c.put(r, res.clone()).then(async () => {
         // Al guardar una página nueva se borran los archivos de versiones anteriores.
-        if (r.mode === 'navigate') {
+        if (/\/$/.test(u.pathname)) {
           const html = await res.clone().text();
           const viejos = (await c.keys()).filter((k) => /\/assets\/index-/.test(k.url) && !html.includes(k.url.split('/').pop()));
           await Promise.all(viejos.map((k) => c.delete(k)));
@@ -20,7 +22,7 @@ self.addEventListener('fetch', (e) => {
         return res;
       });
     });
-    if (!guardada) return red;
+    if (!guardada || r.cache === 'no-store') return red;
     e.waitUntil(red.catch(() => undefined));
     return Promise.race([red, new Promise((ok) => setTimeout(() => ok(guardada), 800))]).catch(() => guardada);
   }));

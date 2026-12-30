@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Instalar Vela</title>
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-title" content="Vela">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./vela-negro-180.png">
+<link rel="icon" href="./vela-negro.svg" type="image/svg+xml">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;display:flex;flex-direction:column;justify-content:center;background:#000;color:#fff;font:17px/1.6 system-ui,sans-serif;padding:40px 24px calc(32px + env(safe-area-inset-bottom))}
+main{width:100%;max-width:400px;margin:0 auto}
+img{display:block;width:88px;height:88px;border-radius:21px;border:1px solid #333}
+h1{font-size:34px;line-height:1.15;letter-spacing:-.03em;margin:24px 0 8px;text-wrap:balance}
+p{margin:0;color:#b5b5b5}
+.b{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;margin-top:28px;border:0;border-radius:14px;background:#fff;color:#000;font:600 17px system-ui;text-decoration:none;cursor:pointer;transition:transform .15s ease-out}
+.b:hover{background:#e6e6e6}.b:active{transform:scale(.97)}
+.b.dos{background:none;color:#fff;box-shadow:inset 0 0 0 1px #4a4a4a;margin-top:12px}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+ol{list-style:none;counter-reset:n;margin:28px 0 0;padding:0}
+li{counter-increment:n;display:flex;gap:14px;padding:14px 0;border-top:1px solid #262626}
+li:before{content:counter(n);flex:none;width:28px;height:28px;border-radius:50%;background:#fff;color:#000;font:600 15px/28px system-ui;text-align:center}
+b{font-weight:600}
+svg{vertical-align:-4px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){.b{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<img src="./vela-negro-192.png" alt="Logo de Vela">
+<h1>Instalá Vela en tu celular</h1>
+<p>Paper Trading con precios en vivo. Se actualiza sola.</p>
+<button class="b" id="instalar" hidden>Instalar</button>
+<ol id="android" hidden>
+<li><span>Abrí esta página en <b>Chrome</b>.</span></li>
+<li><span>Tocá los <b>tres puntos</b> de arriba a la derecha.</span></li>
+<li><span>Elegí <b>Agregar a la pantalla principal</b> y después <b>Instalar</b>.</span></li>
+</ol>
+<ol id="iphone" hidden>
+<li><span>Abrí esta página en <b>Safari</b>.</span></li>
+<li><span>Tocá <b>Compartir</b> <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 6.500 12 3l4 3.500M7 10H5v11h14V10h-2"/></svg>. Si no lo ves, está dentro de los tres puntos.</span></li>
+<li><span>Elegí <b>Agregar a inicio</b> y tocá <b>Agregar</b>.</span></li>
+</ol>
+<p id="lista" role="status" hidden style="margin-top:28px;color:#fff">Lista. Buscá el ícono de Vela en tu celular.</p>
+<a class="b dos" href="./">Abrir sin instalar</a>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const iphone = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1 && !/Android/.test(navigator.userAgent));
+// Con ?limpia, la app arranca sin el análisis del Nasdaq cargado.
+try { if (new URLSearchParams(location.search).has('limpia')) localStorage.setItem('oc.analisis-nasdaq', 'true'); } catch {}
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
+$(iphone ? 'iphone' : 'android').hidden = false;
+let pedido;
+addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); pedido = e; $('instalar').hidden = false; $('android').hidden = true; });
+$('instalar').onclick = async () => {
+    if (!pedido) return;
+    pedido.prompt();
+    const { outcome } = await pedido.userChoice;
+    pedido = null; $('instalar').hidden = true;
+    if (outcome !== 'accepted') $('android').hidden = false;
+};
+addEventListener('appinstalled', () => { $('instalar').hidden = $('android').hidden = true; $('lista').hidden = false; });
+</script>
+</body>
+</html>
