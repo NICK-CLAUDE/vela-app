@@ -46,6 +46,7 @@ svg{vertical-align:-4px}
 <li><span>Elegí <b>Agregar a inicio</b> y tocá <b>Agregar</b>.</span></li>
 </ol>
 <p id="lista" role="status" hidden style="margin-top:28px;color:#fff">Lista. Buscá el ícono de Vela en tu celular.</p>
+<a class="b dos" id="apk" href="./Vela.apk" download hidden>Descargar el APK</a>
 <a class="b dos" href="./">Abrir sin instalar</a>
 </main>
 <script>
@@ -55,6 +56,7 @@ const iphone = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platfo
 try { if (new URLSearchParams(location.search).has('limpia')) localStorage.setItem('oc.analisis-nasdaq', 'true'); } catch {}
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
 $(iphone ? 'iphone' : 'android').hidden = false;
+$('apk').hidden = !/Android/.test(navigator.userAgent);
 let pedido;
 addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); pedido = e; $('instalar').hidden = false; $('android').hidden = true; });
 $('instalar').onclick = async () => {
