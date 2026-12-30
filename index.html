@@ -4,7 +4,7 @@
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
         <meta name="color-scheme" content="dark light" />
-        <meta name="theme-color" content="#0F0F0F" />
+        <meta name="theme-color" content="#FFFFFF" />
         <link rel="manifest" href="./manifest.webmanifest" />
         <link rel="apple-touch-icon" href="./vela-linea-180.png" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -15,10 +15,14 @@
         <link rel="icon" href="./vela-linea.svg" type="image/svg+xml" />
         
         <script defer src="./mercados.js"></script>
-  <script type="module" crossorigin src="./assets/index-CDwA_bCU.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BAoGZju7.css">
+  <script type="module" crossorigin src="./assets/index-D8iEkrVm.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-hQ8Icd4_.css">
 </head>
-    <body style="margin:0;background:#0F0F0F">
+    <body style="margin:0;background:#fff">
+        <script>
+            // El fondo ya sale con el tema elegido, sin destello mientras carga.
+            try { if (localStorage.getItem('oc.theme') === '"dark"') document.body.style.background = '#0F0F0F'; } catch {}
+        </script>
         <div id="app" aria-label="Vela"></div>
     </body>
 </html>
